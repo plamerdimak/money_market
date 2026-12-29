@@ -59,7 +59,7 @@ final class PasswordResetMailerTest extends TestCase
         );
         $mailer = new PasswordResetMailer('mail', null, $phpMail);
 
-        $link = $mailer->deliver('ada@example.test', 'Ada', 'http://localhost/monapp/reset-password?token=abc');
+        $link = $mailer->deliver('ada@example.test', 'Ada', 'http://localhost/mvc_student-main/reset-password?token=abc');
 
         $this->assertNull($link);
         $this->assertSame('mail', $mailer->driver());

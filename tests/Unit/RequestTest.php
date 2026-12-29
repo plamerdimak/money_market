@@ -32,11 +32,11 @@ final class RequestTest extends TestCase
 
     public function testPathAlsoStripsBasePathWithoutLeadingSlash(): void
     {
-        $this->setEnv('APP_BASE_PATH', 'monapp');
+        $this->setEnv('APP_BASE_PATH', 'mvc_student-main');
 
         $request = new Request([], [], [
             'REQUEST_METHOD' => 'GET',
-            'REQUEST_URI' => '/monapp/public/users/3?x=1',
+            'REQUEST_URI' => '/mvc_student-main/public/users/3?x=1',
         ]);
 
         $this->assertSame('/users/3', $request->path());

@@ -116,7 +116,7 @@ final class PasswordResetService
 
     /**
      * Lien absolu mis dans l'e-mail : APP_URL + APP_BASE_PATH + /reset-password?token=
-     * Sous XAMPP, APP_URL=http://localhost et APP_BASE_PATH=/monapp.
+     * Sous XAMPP, APP_URL=http://localhost et APP_BASE_PATH=/mvc_student-main.
      */
     private function resetUrl(string $plainToken): string
     {
