@@ -1,0 +1,17 @@
+{% extends 'layout.twig' %}
+
+{% block title %}Accueil{% endblock %}
+
+{% block content %}
+    <h1>Authentification</h1>
+    {% if auth_user %}
+        <p>Bonjour {{ auth_user.username }}.</p>
+        <p>Vous êtes connecté avec {{ auth_user.email }}.</p>
+    {% else %}
+        <p>Connexion, inscription, et réinitialisation du mot de passe par e-mail (PHP mail() ou Mailjet).</p>
+        <p>
+            <a class="button" href="{{ url('/login') }}">Connexion</a>
+            <a href="{{ url('/register') }}">Créer un compte</a>
+        </p>
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends 'layout.twig' %}
+
+{% block title %}Connexion{% endblock %}
+
+{% block content %}
+    <h1>Connexion</h1>
+    <form method="post" action="{{ url('/login') }}">
+        {{ csrf_field() }}
+        <label>
+            Email
+            <input type="email" name="email" required value="{{ old.email ?? '' }}">
+        </label>
+        <label>
+            Mot de passe
+            <input type="password" name="password" required>
+        </label>
+        <button type="submit">Se connecter</button>
+        <a href="{{ url('/forgot-password') }}">Mot de passe oublié</a>
+        <a href="{{ url('/register') }}">Pas encore de compte</a>
+    </form>
+{% endblock %}
