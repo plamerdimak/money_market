@@ -24,4 +24,11 @@ return [
     ['POST', '/forgot-password', 'App\\Web\\Controllers\\AuthController#sendResetLink'],
     ['GET', '/reset-password', 'App\\Web\\Controllers\\AuthController#showReset'],
     ['POST', '/reset-password', 'App\\Web\\Controllers\\AuthController#resetPassword'],
+
+        // Administration
+    ['GET', '/admin/users', 'App\\Web\\Controllers\\AdminController#users', ['middleware' => [AuthMiddleware::class]]],
+
+       // Catégories
+     ['GET', '/categories', 'App\\Web\\Controllers\\CategorieController#index', ['middleware' => [AuthMiddleware::class]]],
+     ['POST', '/categories', 'App\\Web\\Controllers\\CategorieController#store', ['middleware' => [AuthMiddleware::class]]],
 ];

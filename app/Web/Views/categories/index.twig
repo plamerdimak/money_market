@@ -1,0 +1,32 @@
+{% extends 'layout.twig' %}
+
+{% block title %}Mes catégories{% endblock %}
+
+{% block content %}
+    <h1>Mes catégories</h1>
+
+    <ul>
+        {% for c in categories %}
+            <li>{{ c.nom }} ({{ c.type == 'revenu' ? 'revenu' : 'dépense' }})</li>
+        {% else %}
+            <li>Aucune catégorie.</li>
+        {% endfor %}
+    </ul>
+
+    <h2>Ajouter une catégorie</h2>
+    <form method="post" action="{{ url('/categories') }}">
+        {{ csrf_field() }}
+        <label>
+            Nom
+            <input type="text" name="nom" maxlength="80" required>
+        </label>
+        <label>
+            Type
+            <select name="type">
+                <option value="depense">Dépense</option>
+                <option value="revenu">Revenu</option>
+            </select>
+        </label>
+        <button type="submit">Ajouter</button>
+    </form>
+{% endblock %}
